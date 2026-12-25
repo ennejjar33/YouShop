@@ -10,7 +10,7 @@ $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 if (!$id || $id < 1)
     exit('Identifiant invalide');
 
-[$nom] = validerTags();
+[$nom] = validerTagCategorie();
 $check = $pdo->prepare('SELECT id FROM tags WHERE id = ?');
 $check->execute([$id]);
 

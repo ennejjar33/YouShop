@@ -7,20 +7,22 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-[$nom] = validerTags();
+[$nom] = validerTagCategorie();
 
-$check = $pdo->prepare('SELECT id FROM tags WHERE nom = ?');
-$check->execute([$nom]);
-if ($check->fetch()) {
-    exit('Ce tag existe déjà.');
 
-}
+    $check = $pdo->prepare('SELECT id FROM tags WHERE nom = ?');
+    $check->execute([$nom]);
+    if ($check->fetch()) {
+        exit('Ce tag existe déjà.');
 
-$stmt = $pdo->prepare('INSERT INTO tags (nom) VALUES (?)');
+    }
 
-$stmt->execute([$nom]);
+    $stmt = $pdo->prepare('INSERT INTO tags (nom) VALUES (?)');
 
-header('Location: index.php');
+    $stmt->execute([$nom]);
+
+    header('Location: index.php');
+    exit;
 
 
 

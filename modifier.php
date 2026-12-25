@@ -5,6 +5,7 @@ if (!$id || $id < 1) {
     http_response_code(400);
     exit('Identifiant invalide');
 }
+
 $stmt = $pdo->prepare('SELECT * FROM tags WHERE id = ?');
 $stmt->execute([$id]);
 $tag = $stmt->fetch();
@@ -19,12 +20,14 @@ $tags = $pdo->query('SELECT * FROM tags')->fetchAll();
 
 
 
-<form method="POST" action="mettre_a_jour.php">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<input type="hidden" name="id" value="<?= (int)$id ?>">
-<input name="nom" value="<?= htmlspecialchars($tag['nom']) ?>">
-
-<button>Enregistrer</button>
-</form>
-
-
+<div class="container py-5" style="max-width: 450px;">
+    <h4>Modifier la tag</h4>
+    <form method="POST" action="mettre_a_jour.php">
+        <input type="hidden" name="id" value="<?= (int) $id ?>">
+        <input name="nom" class="form-control mb-3" value="<?= htmlspecialchars($tag['nom']) ?>" required>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="index.php" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>

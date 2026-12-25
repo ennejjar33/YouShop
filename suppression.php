@@ -24,4 +24,4 @@ if ($stmt->rowCount() === 0) {
 }
 
 header('Location: index.php');
-exit;
+exit;   
